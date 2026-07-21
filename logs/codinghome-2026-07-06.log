@@ -1,0 +1,24 @@
+2026-07-06 18:02:12.151 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-07-06 18:02:12.196 [main] INFO  com.codinghome.CodingHomeApplication - Starting CodingHomeApplication using Java 17 with PID 151472 (C:\Users\Biscute\Desktop\CodingHome\target\classes started by Biscute in C:\Users\Biscute\Desktop\CodingHome)
+2026-07-06 18:02:12.196 [main] DEBUG com.codinghome.CodingHomeApplication - Running with Spring Boot v3.5.16, Spring v6.2.19
+2026-07-06 18:02:12.197 [main] INFO  com.codinghome.CodingHomeApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-06 18:02:12.975 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-06 18:02:12.986 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-06 18:02:12.989 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-06 18:02:12.989 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-07-06 18:02:13.039 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-06 18:02:13.040 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 807 ms
+2026-07-06 18:02:13.593 [main] INFO  c.b.m.e.spring.MybatisPlusApplicationContextAware - Register ApplicationContext instances org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@160ac7fb
+2026-07-06 18:02:13.638 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-07-06 18:02:13.658 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-07-06 18:02:13.665 [main] INFO  com.codinghome.CodingHomeApplication - Started CodingHomeApplication in 1.903 seconds (process running for 2.135)
+2026-07-06 18:02:50.763 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-07-06 18:02:50.765 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-07-06 18:02:50.765 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-07-06 18:02:50.881 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-07-06 18:02:51.071 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@24e6ddcf
+2026-07-06 18:02:51.072 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-07-06 18:03:06.662 [http-nio-8080-exec-3] INFO  com.codinghome.service.impl.UserServiceImpl - 用户创建成功: id=2074071634264985601, username=alice
+2026-07-06 18:03:22.126 [http-nio-8080-exec-7] INFO  com.codinghome.service.impl.UserServiceImpl - 用户更新成功: id=2072658362156523521
+2026-07-06 18:03:31.863 [http-nio-8080-exec-9] WARN  com.codinghome.exception.GlobalExceptionHandler - 参数校验失败: username: 用户名不能为空; username: 用户名长度必须在 3-50 之间; password: 密码长度必须在 6-100 之间
+2026-07-06 18:03:34.231 [http-nio-8080-exec-6] WARN  com.codinghome.exception.GlobalExceptionHandler - 业务异常: code=1000, message=用户名已存在

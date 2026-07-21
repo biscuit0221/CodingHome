@@ -28,6 +28,13 @@ mybatis-plus:
       logic-delete-value: 1
       logic-not-delete-value: 0
 
+# CodingHome 自定义配置
+codinghome:
+  id:
+    # 雪花算法节点配置（不配则自动用本机 IP 哈希）
+    # data-center-id: 1
+    # worker-id: 1
+
 logging:
   level:
     root: INFO
