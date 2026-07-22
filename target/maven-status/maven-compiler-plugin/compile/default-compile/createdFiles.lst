@@ -1,7 +1,13 @@
 com\codinghome\id\CustomIdGenerator.class
+com\codinghome\dto\LoginRequest.class
+com\codinghome\vo\LoginVO.class
+com\codinghome\service\AuthService.class
+com\codinghome\service\impl\AuthServiceImpl.class
+com\codinghome\dto\RegisterRequest.class
+com\codinghome\id\CustomSnowflakeIdGenerator$IdInfo.class
 com\codinghome\id\LocalIpUtils.class
-com\codinghome\id\ClassicSnowflakeIdGenerator.class
+com\codinghome\controller\AuthController.class
 com\codinghome\controller\IdGeneratorController.class
 com\codinghome\id\CustomSnowflakeIdGenerator.class
-com\codinghome\id\CustomSnowflakeIdGenerator$IdInfo.class
+com\codinghome\config\SecurityConfig.class
 com\codinghome\id\IdGeneratorConfig.class

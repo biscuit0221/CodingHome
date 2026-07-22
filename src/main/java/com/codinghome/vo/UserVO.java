@@ -11,6 +11,8 @@ public class UserVO {
 
     private String username;
 
+    private String role;
+
     private String email;
 
     private String phone;

@@ -1,0 +1,41 @@
+2026-07-21 20:27:57.263 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-07-21 20:27:57.309 [main] INFO  com.codinghome.CodingHomeApplication - Starting CodingHomeApplication using Java 17 with PID 275104 (C:\Users\Biscute\Desktop\CodingHome\target\classes started by Biscute in C:\Users\Biscute\Desktop\CodingHome)
+2026-07-21 20:27:57.309 [main] DEBUG com.codinghome.CodingHomeApplication - Running with Spring Boot v3.5.16, Spring v6.2.19
+2026-07-21 20:27:57.310 [main] INFO  com.codinghome.CodingHomeApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-21 20:27:58.023 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-21 20:27:58.033 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-21 20:27:58.035 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-21 20:27:58.035 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-07-21 20:27:58.085 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-21 20:27:58.086 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 743 ms
+2026-07-21 20:27:58.609 [main] INFO  c.b.m.e.spring.MybatisPlusApplicationContextAware - Register ApplicationContext instances org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@3f053c80
+2026-07-21 20:27:58.649 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-07-21 20:27:58.666 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-07-21 20:27:58.672 [main] INFO  com.codinghome.CodingHomeApplication - Started CodingHomeApplication in 1.763 seconds (process running for 1.982)
+2026-07-21 20:28:34.005 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-07-21 20:28:34.006 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-07-21 20:28:34.007 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-07-21 20:28:34.123 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-07-21 20:28:34.250 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@30ef8f52
+2026-07-21 20:28:34.251 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-07-21 23:51:37.867 [background-preinit] INFO  org.hibernate.validator.internal.util.Version - HV000001: Hibernate Validator 8.0.3.Final
+2026-07-21 23:51:37.907 [main] INFO  com.codinghome.CodingHomeApplication - Starting CodingHomeApplication using Java 17 with PID 295792 (C:\Users\Biscute\Desktop\CodingHome\target\classes started by Biscute in C:\Users\Biscute\Desktop\CodingHome)
+2026-07-21 23:51:37.907 [main] DEBUG com.codinghome.CodingHomeApplication - Running with Spring Boot v3.5.16, Spring v6.2.19
+2026-07-21 23:51:37.908 [main] INFO  com.codinghome.CodingHomeApplication - No active profile set, falling back to 1 default profile: "default"
+2026-07-21 23:51:38.633 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-07-21 23:51:38.642 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-07-21 23:51:38.644 [main] INFO  org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-07-21 23:51:38.644 [main] INFO  org.apache.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-07-21 23:51:38.685 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-07-21 23:51:38.685 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 746 ms
+2026-07-21 23:51:38.809 [main] INFO  com.codinghome.id.IdGeneratorConfig - 自动生成雪花算法节点（基于 IP=192.168.1.18）：dataCenterId=3, workerId=69
+2026-07-21 23:51:39.180 [main] INFO  c.b.m.e.spring.MybatisPlusApplicationContextAware - Register ApplicationContext instances org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@13c3c1e1
+2026-07-21 23:51:39.216 [main] INFO  org.apache.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-07-21 23:51:39.233 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-07-21 23:51:39.239 [main] INFO  com.codinghome.CodingHomeApplication - Started CodingHomeApplication in 1.734 seconds (process running for 1.949)
+2026-07-21 23:51:46.943 [http-nio-8080-exec-1] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-07-21 23:51:46.944 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-07-21 23:51:46.945 [http-nio-8080-exec-1] INFO  org.springframework.web.servlet.DispatcherServlet - Completed initialization in 0 ms
+2026-07-21 23:51:47.063 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-07-21 23:51:47.253 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@3b6410d
+2026-07-21 23:51:47.255 [http-nio-8080-exec-1] INFO  com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.

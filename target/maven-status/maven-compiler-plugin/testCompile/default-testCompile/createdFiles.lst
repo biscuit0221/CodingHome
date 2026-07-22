@@ -1,3 +1,5 @@
-com\codinghome\id\SnowflakeBenchmarkTest.class
-com\codinghome\id\SnowflakeBenchmarkTest$IdProducer.class
+com\codinghome\service\AuthServiceTest.class
+com\codinghome\service\AuthServiceTest$RegisterTests.class
+com\codinghome\service\AuthServiceTest$LoginTests.class
+com\codinghome\id\BCryptHashTest.class
 com\codinghome\id\CustomSnowflakeIdGeneratorTest.class

@@ -585,3 +585,150 @@ codinghome:
 **本项目为什么没做**：当前 390 万/秒对社区业务**远远够用**（典型 QPS 不到 1 万），过度优化是过度工程。
 
 ---
+
+## 阶段 2：BCrypt 密码加密 + 登录接口
+
+### 实现内容
+
+#### 1. 添加 Spring Security 依赖
+
+`pom.xml` 新增：
+
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-security</artifactId>
+</dependency>
+```
+
+#### 2. SecurityConfig 配置类
+
+新建 `SecurityConfig.java`，核心逻辑：
+
+```java
+@Bean
+public PasswordEncoder passwordEncoder() {
+    // strength=10，BCrypt 默认迭代 2^10=1024 次
+    return new BCryptPasswordEncoder(10);
+}
+
+@Bean
+public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    http
+            .csrf(AbstractHttpConfigurer::disable)  // 阶段 3 加 JWT 后统一处理
+            .authorizeHttpRequests(auth -> auth
+                    .requestMatchers(
+                            "/api/auth/login",
+                            "/api/auth/register",
+                            "/api/users",
+                            "/api/id/**"
+                    ).permitAll()
+                    .anyRequest().authenticated()
+            )
+            .sessionManagement(session -> session
+                    .sessionCreationPolicy(SessionCreationPolicy.STATELESS)  // 无状态，为 JWT 铺垫
+            );
+    return http.build();
+}
+```
+
+#### 3. AuthController
+
+新建 `AuthController.java`：
+
+| 接口 | 方法 | 路径 |
+|------|------|------|
+| 登录 | POST | `/api/auth/login` |
+| 注册 | POST | `/api/auth/register` |
+
+请求体示例：
+
+```json
+// POST /api/auth/login
+{ "username": "admin", "password": "admin123" }
+
+// POST /api/auth/register
+{ "username": "newuser", "password": "pass123", "email": "new@codinghome.com" }
+```
+
+#### 4. AuthServiceImpl
+
+- **登录**：根据 username 查库 → BCrypt 比对密码 → 返回 userId + username
+- **注册**：检查用户名唯一 → BCrypt 加密密码 → 落库
+- 登录失败统一返回"用户名或密码错误"（不泄露是哪个字段错，防止枚举攻击）
+
+#### 5. UserServiceImpl 改造
+
+旧接口 `POST /api/users` 创建用户时，密码也改为 BCrypt 加密：
+
+```java
+user.setPassword(passwordEncoder.encode(dto.getPassword()));
+```
+
+#### 6. init.sql 测试数据
+
+所有测试账号的密码替换为真实 BCrypt 哈希（明文对应关系在 SQL 注释中注明）：
+
+| 用户名 | 密码 |
+|--------|------|
+| admin | admin123 |
+| testuser1 / testuser2 | test123 |
+| developer1 / developer2 | dev123 |
+
+### 测试结果
+
+单元测试 `AuthServiceTest` 共 5 个用例，全部通过：
+
+| 测试项 | 结果 |
+|--------|------|
+| 密码正确登录成功 | ✅ |
+| 用户不存在抛异常 | ✅ |
+| 密码错误抛异常（不泄露具体字段） | ✅ |
+| 注册成功且密码加密存储 | ✅ |
+| 用户名已占用抛异常 | ✅ |
+
+BCrypt 特性验证：
+- 同一明文每次加密结果不同（salt 不同）
+- 不同哈希均可用 `matches(明文, 哈希)` 验证通过
+- 错误密码无法通过验证
+
+### 简历话术（参考）
+
+> 在用户注册与登录流程中引入 **BCrypt 哈希算法**（strength=10）存储用户密码，实现**单向不可逆加密**：即使数据库泄露，攻击者也无法直接获取明文密码。同时登录接口对用户名和密码的错误返回**统一提示**（"用户名或密码错误"），防止攻击者通过枚举试探有效账户。
+
+### 高频面试题
+
+#### Q1：密码为什么不能明文存储？常用方案有哪些？
+
+**答**：
+密码绝对不能明文存储，一旦数据库泄露所有用户密码直接暴露。
+
+**常用方案**：
+
+| 方案 | 原理 | 安全性 |
+|------|------|--------|
+| **MD5 / SHA 系列** | 单向哈希 | ❌ 已淘汰（彩虹表攻击） |
+| **BCrypt** | 加盐 + 自适应迭代哈希 | ✅ 主流方案，Spring Security 默认 |
+| **Argon2** | 内存硬算 + 并行参数 | ✅ 2015 年 PHC 冠军，最新标准 |
+| **PBKDF2** | 密钥派生，迭代 SHA-256 | ✅ FIPS 认可 |
+
+#### Q2：BCrypt 是怎么工作的？为什么它比 MD5 安全？
+
+**答**：
+BCrypt 的安全性来自两个设计：
+
+1. **加盐（Salt）**：每次加密随机生成 128 位 salt，与哈希结果拼接存储。即使两个用户密码相同，存储的哈希也不同，防止彩虹表攻击。
+
+2. **自适应迭代（Cost Factor）**：可配置迭代次数（BCryptPasswordEncoder 构造函数的 strength 参数，默认 10）。CPU/GPU 算力增长时，只需调大 strength，哈希速度指数级变慢，使暴力破解成本极高。
+
+MD5/SHA-1 没有 salt，且迭代次数固定（只有 1 次），现代 GPU 每秒可算数十亿次 MD5，无法抵御暴力破解。
+
+#### Q3：为什么登录失败要统一返回"用户名或密码错误"？
+
+**答**：
+分别返回"用户名不存在"和"密码错误"会**泄露账户信息**——攻击者可以遍历用户名列表，筛选出哪些是有效账户，再针对性地对特定账户进行密码爆破。
+
+统一提示让攻击者无法判断是用户名错还是密码错，安全性更高。
+
+---
+

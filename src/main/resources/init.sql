@@ -155,14 +155,16 @@ CREATE TABLE `user_activity` (
 -- ==========================================
 -- 测试数据
 -- ==========================================
--- 注意：现在 password 是明文，阶段 2 会改成 BCrypt 加密
--- 测试时请在前端用「新增用户」功能添加几条数据，或者直接用 SQL 插入
+-- 密码均使用 BCrypt 加密（strength=10），明文对应关系：
+-- admin123  →  $2a$10$9tkgVSOVzR/hlkhPloW9cuGh/6SEdcBhXS0hT3m50KPcVD3Fb0nBi
+-- test123   →  $2a$10$lHDNGgpheVXvUGhj74RX2el0F3jySFpmPzKqJyT5RL77AKVN4DpkG
+-- dev123    →  $2a$10$Ieacj2eYc6kPnxzhgKt4sOFhecEy4ii8Cm3nPDew114w7v5NBAYd2
 INSERT INTO `user` (`id`, `username`, `password`, `email`, `phone`, `role`) VALUES
-    (1001, 'admin',       'admin123',     'admin@codinghome.com',     '13800000001', 'ADMIN'),
-    (1002, 'testuser1',   'test123',      'test1@codinghome.com',     '13800000002', 'USER'),
-    (1003, 'testuser2',   'test123',      'test2@codinghome.com',     '13800000003', 'USER'),
-    (1004, 'developer1',  'dev123',       'dev1@codinghome.com',      '13800000004', 'USER'),
-    (1005, 'developer2',  'dev123',       'dev2@codinghome.com',      '13800000005', 'USER');
+    (1001, 'admin',       '$2a$10$9tkgVSOVzR/hlkhPloW9cuGh/6SEdcBhXS0hT3m50KPcVD3Fb0nBi', 'admin@codinghome.com',     '13800000001', 'ADMIN'),
+    (1002, 'testuser1',   '$2a$10$lHDNGgpheVXvUGhj74RX2el0F3jySFpmPzKqJyT5RL77AKVN4DpkG', 'test1@codinghome.com',     '13800000002', 'USER'),
+    (1003, 'testuser2',   '$2a$10$lHDNGgpheVXvUGhj74RX2el0F3jySFpmPzKqJyT5RL77AKVN4DpkG', 'test2@codinghome.com',     '13800000003', 'USER'),
+    (1004, 'developer1',  '$2a$10$Ieacj2eYc6kPnxzhgKt4sOFhecEy4ii8Cm3nPDew114w7v5NBAYd2', 'dev1@codinghome.com',      '13800000004', 'USER'),
+    (1005, 'developer2',  '$2a$10$Ieacj2eYc6kPnxzhgKt4sOFhecEy4ii8Cm3nPDew114w7v5NBAYd2', 'dev2@codinghome.com',      '13800000005', 'USER');
 
 INSERT INTO `category` (`id`, `name`, `description`, `sort`) VALUES
     (2001, 'Java',     'Java 相关技术', 1),
